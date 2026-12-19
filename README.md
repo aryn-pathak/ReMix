@@ -1,62 +1,34 @@
 # ReMix (1.0)
 
-> An audio spatializer that separates a song into stems and places each one at a distinct 3D position around the listener, creating a wider, more immersive headphone experience.
+## An audio spatialiser that separates stems of a song and places them around the listener for an immersive listening experience.
 > Output demos of tested songs [here](https://youtu.be/GdZYN0wQXBQ)
-
-## Download
-
-Prebuilt apps for macOS (Apple Silicon) and Windows are on the [Releases page](https://github.com/aryn-pathak/ReMix/releases/latest), with first-launch instructions. No Python needed. The rest of this README is for running from source.
-
+> **Download:** Apps for Apple Silicon and Windows are on the [Releases page](https://github.com/aryn-pathak/ReMix/releases/latest). Can also be run from source, refer to the README further.
 > NOTE: the first run downloads htdemucs (stem separation model), which is ~50MB and may take time. Other runs take less time, but still take time to separate stems, depending on the device (GPU or CPU).
 
-## Requirements
+### Requirements
+- Tested on Python 3.12+, might work on older versions.
+- [SADIE II dataset](https://zenodo.org/records/12092466/files/D1_HRIR_SOFA.zip?download=1), subject D1 (Neumann KU100), 48 kHz (Not included in this repo)
+- Headphones to experience the effect. Doesn't work well on speakers
 
-- Python 3.12+ (tested, might work on older versions)
-- [SADIE II dataset](https://zenodo.org/records/12092466/files/D1_HRIR_SOFA.zip?download=1), subject D1 (Neumann KU100), 48 kHz. Not included in this repo, see Setup.
-- Headphones, since the output is binaural and doesn't work properly on speakers
+### Run
+> NOTE: the default `torch` from PyPI is the CUDA build and pulls in several GB of NVIDIA packages (vs ~200 MB for CPU only). If you don't have an NVIDIA GPU, install the smaller CPU-only build first with ```pip install torch --index-url https://download.pytorch.org/whl/cpu```
 
-## Setup
+In a virtual environment, install the dependencies: ```pip install -r requirements.txt```
 
-Create and activate a virtual environment:
+> `matplotlib` is only needed for the reference scripts (`visualisation.py`, `analysis.py`).
 
-```sh
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-```
+And download SADIE II linked above and save it in the project root as `SADIEII_KU100.sofa`.
 
-**Optional (Linux):** the default `torch` from PyPI is the CUDA build and pulls in several GB of NVIDIA packages (vs ~200 MB for CPU only). If you don't have an NVIDIA GPU, install the smaller CPU-only build first:
+Run ```python main.py path/to/song.mp3```
 
-```sh
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-```
-
-Then install the dependencies:
-
-```sh
-pip install -r requirements.txt
-```
-
-`matplotlib` is only needed for the reference scripts (`visualisation.py`, `analysis.py`).
-
-Finally, download the SADIE II zip linked above, extract the 48 kHz KU100 HRIR file, and save it in the project root as `SADIEII_KU100.sofa`.
-
-## Run
-
-With the virtual environment activated, run:
-
-```sh
-python main.py path/to/song.mp3
-```
-
-If you leave out the path, you'll be asked for it. You then pick:
-
+Pick from options:
 - **Room size**: Small, Medium, Large, or custom dimensions in meters.
 - **Room type**: Studio, Church, Outdoors, or custom absorption coefficients (0.01–1) for the ceiling, floor and walls. Higher means more absorbent and less echo. Real rooms have furniture that absorbs a lot, so low custom values may sound echoey.
 - **Distance**: how far the instruments sit from you, in meters.
 
 > NOTE: the first run downloads htdemucs (stem separation model), which is ~50MB and may take time. Other runs take less time, but still take time to separate stems, depending on the device (GPU or CPU).
 
-Stem separation runs on the GPU if one is available (Apple Silicon via MPS, or NVIDIA via CUDA), otherwise on the CPU. After the first run the model is cached, so it works offline. MP3, WAV, FLAC, OGG and AIFF files work (not M4A/AAC). The output is written next to the input song as `<song>_spatialised.wav`.
+Stem separation runs on the GPU if one is available (Apple Silicon via MPS, or NVIDIA via CUDA), otherwise on the CPU. After the first run the model is cached, so it works offline. The output is written next to the input song as `<song>_spatialised.wav`.
 
 ## Files
 
@@ -82,17 +54,6 @@ Cues used:
 For each stem, the direct sound (with falloff, absorption and HRIR), early reflections, and late reverb are created separately and added together, left and right channels separately. The result is scaled to prevent clipping.
 
 A more detailed explanation of each cue, and what I tried along the way, is [here](how_it_works.md).
-
-## Building the app
-
-Pushing a tag like `v1.0` runs `.github/workflows/build.yml`, which builds the macOS and Windows apps with PyInstaller (`ReMix.spec`) and publishes them as a release. To build locally, with the SOFA file in place:
-
-```sh
-pip install pyinstaller
-pyinstaller --noconfirm ReMix.spec
-```
-
-The app ends up in `dist/ReMix/`.
 
 ## License
 
