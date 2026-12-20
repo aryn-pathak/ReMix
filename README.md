@@ -55,6 +55,13 @@ For each stem, the direct sound (with falloff, absorption and HRIR), early refle
 
 A more detailed explanation of each cue, and what I tried along the way, is [here](how_it_works.md).
 
+The song spatialisation concept is a demo for the concepts behind it, which can be used in a lot of applications like video games, movies, producers who can’t afford a studio, etc.
+This is a very initial version I made to learn how spatialisation and externalisation works from scratch, which involved learning 6-7 psychoacoustic cues.
+ 
+Very roughly, this does what binaural audio is supposed to do, but while binaural audio sounds more vague and has poor localisation and feels "inside the head", this is much more realistic and feels like the sound comes from the environment around, and location is also much better due to HRTFs from a dataset. Binaural audio also feels gimmicky as it pans the audio, but this places the stems of an audio around the listener in a fixed position, making it sound more open. 
+ 
+The idea of this came to me when I incorrectly wired a headphone, making it mono, feeling like it was off and the headphones were bad. I had the perception that stereo was just for panning effects and "surround sound" which is gimmicky and not really important. But when I ended up fixing them, they sounded orders of magnitude better. This made me realise that stereo gives instruments more space to be separated and sound large. This project takes that further; what if instruments are actually "physically" placed around the listener, making it literally sound open and separate, like a band. And I think I'm really proud of the results :D
+
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
